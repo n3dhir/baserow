@@ -1,0 +1,9 @@
+{
+    "type": "bug",
+    "message": "Fixes a page freeze when elements have visibility conditions that depend on each other",
+    "issue_origin": "github",
+    "issue_number": null,
+    "domain": "builder",
+    "bullet_points": [],
+    "created_at": "2026-12-10"
+}
