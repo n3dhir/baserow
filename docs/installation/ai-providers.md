@@ -82,6 +82,20 @@ so Baserow lowers higher values to 1.
 Baserow sends requests to Z.ai's global endpoint, `https://api.z.ai`, where data is
 generally processed in Singapore. Z.ai does not offer an EU region.
 
+## OpenCode
+
+Create an OpenCode Go API key in the [OpenCode console](https://opencode.ai/console),
+with an active Go subscription, then add an **OpenCode** provider and paste the key.
+Add the model IDs you want, such as `kimi-k3` or `deepseek-v4-pro`. The
+[OpenCode Go documentation](https://opencode.ai/docs/go) lists the available models.
+
+Baserow sends requests to `https://opencode.ai/inference/go/openai/v1` through the
+Responses API. Each request identifies Baserow with its own user agent and
+carries a session ID, which OpenCode needs to route requests.
+
+Requests count against the usage limits of your Go plan. OpenCode may refuse a request
+that lacks a valid key or subscription.
+
 ## Upgrading to Baserow 2.4
 
 **From Baserow 2.4, the environment variables below are no longer read.** The upgrade

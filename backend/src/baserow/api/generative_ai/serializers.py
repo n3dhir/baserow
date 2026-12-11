@@ -97,6 +97,14 @@ class ZaiSettingsSerializer(GenerativeAIModelsSerializer):
     )
 
 
+class OpenCodeSettingsSerializer(GenerativeAIModelsSerializer):
+    api_key = serializers.CharField(
+        allow_blank=True,
+        required=False,
+        help_text="The OpenCode Go API key used to authenticate with the OpenCode API.",
+    )
+
+
 class MistralSettingsSerializer(GenerativeAIModelsSerializer):
     api_key = serializers.CharField(
         allow_blank=True,

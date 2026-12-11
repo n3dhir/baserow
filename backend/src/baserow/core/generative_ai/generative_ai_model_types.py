@@ -988,6 +988,59 @@ class ZaiGenerativeAIModelType(GenerativeAIModelType):
         return ZaiSettingsSerializer
 
 
+class OpenCodeGenerativeAIModelType(GenerativeAIModelType):
+    type = "opencode"
+    supports_legacy_workspace_settings = False
+
+    def get_api_key(
+        self,
+        workspace: Optional[Workspace] = None,
+        settings_override: Optional[dict[str, Any]] = None,
+        state: Optional[ScopedAIProviderState] = None,
+    ) -> Optional[str]:
+        configured, value = self.get_configured_setting(
+            workspace, "api_key", settings_override, state=state
+        )
+        return value if configured else None
+
+    def get_enabled_models(
+        self,
+        workspace: Optional[Workspace] = None,
+        settings_override: Optional[dict[str, Any]] = None,
+        feature_type: str | None = None,
+        state: Optional[ScopedAIProviderState] = None,
+    ) -> list[str]:
+        configured, value = self.get_configured_setting(
+            workspace, "models", settings_override, feature_type, state
+        )
+        return value if configured else []
+
+    def get_ai_model(
+        self,
+        model_name: str,
+        workspace: Optional[Workspace] = None,
+        settings_override: Optional[dict[str, Any]] = None,
+    ) -> Any:
+        from pydantic_ai.models.openai import OpenAIResponsesModel
+        from pydantic_ai.settings import ModelSettings
+
+        from .opencode import OPENCODE_USER_AGENT, OpenCodeChatProvider
+
+        api_key = self.get_api_key(workspace, settings_override)
+        if not api_key:
+            raise ValueError("An OpenCode API key is required.")
+        return OpenAIResponsesModel(
+            model_name,
+            provider=OpenCodeChatProvider(api_key=api_key),
+            settings=ModelSettings(extra_headers={"User-Agent": OPENCODE_USER_AGENT}),
+        )
+
+    def get_settings_serializer(self) -> type:
+        from baserow.api.generative_ai.serializers import OpenCodeSettingsSerializer
+
+        return OpenCodeSettingsSerializer
+
+
 class MistralGenerativeAIModelType(GenerativeAIModelType):
     # https://docs.mistral.ai/capabilities/vision/
     type = "mistral"

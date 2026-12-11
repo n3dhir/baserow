@@ -65,6 +65,11 @@ AI_PROVIDER_TYPES = {
         "uses_api_key": True,
         "extra_settings": (),
     },
+    "opencode": {
+        "name": "OpenCode",
+        "uses_api_key": True,
+        "extra_settings": (),
+    },
     "mistral": {
         "name": "Mistral",
         "uses_api_key": True,

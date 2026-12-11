@@ -550,6 +550,42 @@ export class XaiModelType extends BuiltInGenerativeAIModelType {
   }
 }
 
+export class OpenCodeModelType extends BuiltInGenerativeAIModelType {
+  static getType() {
+    return 'opencode'
+  }
+
+  getName() {
+    const { $i18n: i18n } = this.app
+    return i18n.t('generativeAIModelType.opencode')
+  }
+
+  getSettings() {
+    const { $i18n: i18n } = this.app
+    return [
+      {
+        key: 'api_key',
+        label: i18n.t('generativeAIModelType.opencodeApiKeyLabel'),
+        description: i18n.t('generativeAIModelType.opencodeApiKeyDescription'),
+      },
+      modelSettings(
+        i18n.t('generativeAIModelType.opencodeModelsLabel'),
+        i18n.t('generativeAIModelType.opencodeModelsDescription')
+      ),
+    ]
+  }
+
+  getModelIdentifierDescription() {
+    return this.app.$i18n.t(
+      'generativeAIModelType.opencodeModelIdentifierDescription'
+    )
+  }
+
+  getOrder() {
+    return 48
+  }
+}
+
 export class ZaiModelType extends BuiltInGenerativeAIModelType {
   static getType() {
     return 'zai'

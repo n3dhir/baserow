@@ -29,6 +29,7 @@ describe('Generative AI model types', () => {
       'groq',
       'xai',
       'zai',
+      'opencode',
       'mistral',
       'ollama',
       'openrouter',

@@ -714,7 +714,13 @@
     "zaiApiKeyDescription": "Enter a Z.ai API key. [Create or view an API key](https://z.ai/manage-apikey/apikey-list).",
     "zaiModelsLabel": "Enabled Models",
     "zaiModelsDescription": "Provide a comma-separated list of [Z.ai model identifiers](https://docs.z.ai/guides/overview/pricing) that can be used in Baserow. For example: `glm-5.2,glm-4.6v`.",
-    "zaiModelIdentifierDescription": "Enter a [Z.ai model identifier](https://docs.z.ai/guides/overview/pricing). For example: `glm-5.2` or `glm-4.6v`."
+    "zaiModelIdentifierDescription": "Enter a [Z.ai model identifier](https://docs.z.ai/guides/overview/pricing). For example: `glm-5.2` or `glm-4.6v`.",
+    "opencode": "OpenCode",
+    "opencodeApiKeyLabel": "API Key",
+    "opencodeApiKeyDescription": "Enter an OpenCode Go API key. [Create or view an API key](https://opencode.ai/console).",
+    "opencodeModelsLabel": "Enabled Models",
+    "opencodeModelsDescription": "Provide a comma-separated list of [OpenCode Go model identifiers](https://opencode.ai/docs/go) that can be used in Baserow. For example: `kimi-k3,deepseek-v4-pro`.",
+    "opencodeModelIdentifierDescription": "Enter an [OpenCode Go model identifier](https://opencode.ai/docs/go). For example: `kimi-k3` or `deepseek-v4-pro`."
   },
   "generativeAIWorkspaceSettings": {
     "providerTitle": "AI providers",

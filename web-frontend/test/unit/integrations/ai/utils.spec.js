@@ -21,6 +21,7 @@ describe('AI Agent integration model resolution', () => {
     'groq',
     'xai',
     'zai',
+    'opencode',
     'mistral',
     'ollama',
     'openrouter',

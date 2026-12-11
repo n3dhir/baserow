@@ -687,6 +687,7 @@ class CoreConfig(AppConfig):
             MistralGenerativeAIModelType,
             OllamaGenerativeAIModelType,
             OpenAIGenerativeAIModelType,
+            OpenCodeGenerativeAIModelType,
             OpenRouterGenerativeAIModelType,
             XaiGenerativeAIModelType,
             ZaiGenerativeAIModelType,
@@ -702,6 +703,7 @@ class CoreConfig(AppConfig):
         generative_ai_model_type_registry.register(GroqGenerativeAIModelType())
         generative_ai_model_type_registry.register(XaiGenerativeAIModelType())
         generative_ai_model_type_registry.register(ZaiGenerativeAIModelType())
+        generative_ai_model_type_registry.register(OpenCodeGenerativeAIModelType())
         generative_ai_model_type_registry.register(MistralGenerativeAIModelType())
         generative_ai_model_type_registry.register(OllamaGenerativeAIModelType())
         generative_ai_model_type_registry.register(OpenRouterGenerativeAIModelType())
